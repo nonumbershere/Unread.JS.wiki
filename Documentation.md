@@ -60,3 +60,111 @@ _Executor for BB3_
 ```js
 execute_bb3('54113 73525 37614 42283 73525 21137 59766 45482 21137 73525 36661 2876 21845 59766 21137 21137 73525 -141 19619 73525 60735 21137 32175 6578'); // Will print "Hello World" as a "console.log"
 ```
+# encrypt(type = String, code = String) _Function_
+_Encrypt code by type_
+```js
+encrypt('binary', 'Hello World!'); // returns '01001000 01100101 01101100 01101100 01101111 0100000 01010111 01101111 01110010 01101100 01100100 0100001'
+encrypt('hex', 'Hello World!'); // returns '48656c6c6f20576f726c6421'
+encrypt('bb3', 'Hello World!'); // returns '21845 59766 21137 21137 73525 -141 19619 73525 60735 21137 32175 32664'
+encrypt('unread', 'Hello World!'); // returns 'Nw== MzY= NDM= NDM= NDY= LTMz MjI= NDY= NDk= NDM= MzU= LTMy'
+```
+# decrypt(type = String, code = String) _Function_
+_Decrypt code by type_
+```js
+decrypt('binary',  '01001000 01100101 01101100 01101100 01101111 0100000 01010111 01101111 01110010 01101100 01100100 0100001'); // returns 'Hello World!'
+decrypt('hex', '48656c6c6f20576f726c6421'); // returns 'Hello World!'
+decrypt('bb3', '21845 59766 21137 21137 73525 -141 19619 73525 60735 21137 32175 32664'); // returns 'Hello World!'
+decrypt('unread', 'Nw== MzY= NDM= NDM= NDY= LTMz MjI= NDY= NDk= NDM= MzU= LTMy'); // returns 'Hello World!'
+```
+# execute(type = String, code = String) _Function_
+_Execute code by type_
+```js
+execute('unread', 'MzQ= NDY= NDU= NTA= NDY= NDM= MzY= LTE5 NDM= NDY= Mzg= LTI1 LTMx Nw== MzY= NDM= NDM= NDY= LTMz MjI= NDY= NDk= NDM= MzU= LTMy LTMx LTI0'); // prints 'Hello World!'
+
+execute('binary', '01100011 01101111 01101110 01110011 01101111 01101100 01100101 0101110 01101100 01101111 01100111 0101000 0100010 01001000 01100101 01101100 01101100 01101111 0100000 01010111 01101111 01110010 01101100 01100100 0100001 0100010 0101001'); // prints 'Hello World!'
+
+execute('hex', '636f6e736f6c652e6c6f67282248656c6c6f20576f726c64212229'); // prints 'Hello World!'
+
+execute('bb3', '54113 73525 37614 42283 73525 21137 59766 45482 21137 73525 36661 2876 68521 21845 59766 21137 21137 73525 -141 19619 73525 60735 21137 32175 32664 68521 6578'); // prints 'Hello World!'
+```
+# execute_unread _Function_
+_Executor of unread_
+```js
+execute_unread('MzQ= NDY= NDU= NTA= NDY= NDM= MzY= LTE5 NDM= NDY= Mzg= LTI1 LTMx Nw== MzY= NDM= NDM= NDY= LTMz MjI= NDY= NDk= NDM= MzU= LTMy LTMx LTI0'); // prints 'Hello World!'
+```
+# execute_hex _Function_
+_Executor for hex_
+```js
+execute_hex('636f6e736f6c652e6c6f67282248656c6c6f20576f726c64212229'); // prints 'Hello World!'
+```
+# execute_binary _Function_
+_Executor for binary_
+```js
+execute_binary('01100011 01101111 01101110 01110011 01101111 01101100 01100101 0101110 01101100 01101111 01100111 0101000 0100010 01001000 01100101 01101100 01101100 01101111 0100000 01010111 01101111 01110010 01101100 01100100 0100001 0100010 0101001'); // prints 'Hello World!'
+```
+# types_en _Object_
+> bb3
+> unread
+> binary
+> hex
+_Encryption Types_
+```js
+types_en.bb3 // Same as encrypt_bb3
+types_en.unread // Same as encrypt_unread
+types_en.binary // Same as encrypt_binary
+types_en.hex // Same as encrypt_hex
+```
+# types_de _Object_
+> bb3
+> unread
+> binary
+> hex
+_Decryption Types_
+```js
+types_de.bb3 // Same as decrypt_bb3
+types_de.unread // Same as decrypt_unread
+types_de.binary // Same as decrypt_binary
+types_de.hex // Same as decrypt_hex
+```
+# types_ex _Object_
+> bb3
+> unread
+> binary
+> hex
+_Execute Types_
+```js
+types_ex.bb3 // Same as execute_bb3
+types_ex.unread // Same as execute_unread
+types_ex.binary // Same as execute_binary
+types_ex.hex // Same as execute_hex
+```
+# _module.exports_
+_Node.JS Module_
+```js
+{
+    encrypt_binary:encrypt_binary,
+    encrypt_hex:encrypt_hex,
+    encrypt_unread:encrypt_unread,
+    encrypt_bb3:encrypt_bb3,
+    encrypt:encrypt,
+
+    execute_binary:execute_binary,
+    execute_hex:execute_hex,
+    execute_unread:execute_unread,
+    execute_bb3:execute_bb3,
+    execute:execute,
+    
+    decrypt_binary:decrypt_binary,
+    decrypt_hex:decrypt_hex,
+    decrypt_unread:decrypt_unread,
+    decrypt_bb3:decrypt_bb3,
+    decrypt:decrypt,
+
+    types:{
+      decrypt:types_de,
+      execute:types_ex,
+      encrypt:types_en
+    },
+    mylib:mylib
+}
+```
