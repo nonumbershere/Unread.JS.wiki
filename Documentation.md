@@ -65,6 +65,7 @@ _Encrypt code by type_
 ```js
 encrypt('binary', 'Hello World!'); // returns '01001000 01100101 01101100 01101100 01101111 0100000 01010111 01101111 01110010 01101100 01100100 0100001'
 encrypt('hex', 'Hello World!'); // returns '48656c6c6f20576f726c6421'
+encrypt('abn', 'Hello World!'); // returns '3 15 14 19 15 12 5 82 12 15 7 71 80 34 5 12 12 15 0 49 15 18 12 4 63 80 72'
 encrypt('bb3', 'Hello World!'); // returns '21845 59766 21137 21137 73525 -141 19619 73525 60735 21137 32175 32664'
 encrypt('unread', 'Hello World!'); // returns 'Nw== MzY= NDM= NDM= NDY= LTMz MjI= NDY= NDk= NDM= MzU= LTMy'
 ```
@@ -72,6 +73,7 @@ encrypt('unread', 'Hello World!'); // returns 'Nw== MzY= NDM= NDM= NDY= LTMz MjI
 _Decrypt code by type_
 ```js
 decrypt('binary',  '01001000 01100101 01101100 01101100 01101111 0100000 01010111 01101111 01110010 01101100 01100100 0100001'); // returns 'Hello World!'
+decrypt('abn',  '3 15 14 19 15 12 5 82 12 15 7 71 80 34 5 12 12 15 0 49 15 18 12 4 63 80 72'); // returns 'Hello World!'
 decrypt('hex', '48656c6c6f20576f726c6421'); // returns 'Hello World!'
 decrypt('bb3', '21845 59766 21137 21137 73525 -141 19619 73525 60735 21137 32175 32664'); // returns 'Hello World!'
 decrypt('unread', 'Nw== MzY= NDM= NDM= NDY= LTMz MjI= NDY= NDk= NDM= MzU= LTMy'); // returns 'Hello World!'
@@ -80,6 +82,8 @@ decrypt('unread', 'Nw== MzY= NDM= NDM= NDY= LTMz MjI= NDY= NDk= NDM= MzU= LTMy')
 _Execute code by type_
 ```js
 execute('unread', 'MzQ= NDY= NDU= NTA= NDY= NDM= MzY= LTE5 NDM= NDY= Mzg= LTI1 LTMx Nw== MzY= NDM= NDM= NDY= LTMz MjI= NDY= NDk= NDM= MzU= LTMy LTMx LTI0'); // prints 'Hello World!'
+
+execute('abn', '3 15 14 19 15 12 5 82 12 15 7 71 80 34 5 12 12 15 0 49 15 18 12 4 63 80 72'); // prints 'Hello World!'
 
 execute('binary', '01100011 01101111 01101110 01110011 01101111 01101100 01100101 0101110 01101100 01101111 01100111 0101000 0100010 01001000 01100101 01101100 01101100 01101111 0100000 01010111 01101111 01110010 01101100 01100100 0100001 0100010 0101001'); // prints 'Hello World!'
 
@@ -137,6 +141,23 @@ types_ex.bb3 // Same as execute_bb3
 types_ex.unread // Same as execute_unread
 types_ex.binary // Same as execute_binary
 types_ex.hex // Same as execute_hex
+```
+# execute_abn _Function_
+_Executes ABN, A (1) B (2) C(3)
+```js
+ execute_abn(
+    "3 15 14 19 15 12 5 82 12 15 7 71 80 34 5 12 12 15 0 49 15 18 12 4 63 80 72"
+  ); // prints "Hello World!"
+```
+# encrypt_abn _Function_
+_Encrypts ABN_
+```js
+encrypt_abn("Hello World!"); // returns '34 5 12 12 15 0 49 15 18 12 4 63'
+```
+# decrypt_abn _Function_
+_Decrypts ABN_
+```js
+decrypt_abn("34 5 12 12 15 0 49 15 18 12 4 63"); // returns 'Hello World!'
 ```
 # _module.exports_
 _Node.JS Module_
