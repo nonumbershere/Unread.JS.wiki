@@ -178,29 +178,47 @@ decrypt_abn("34 5 12 12 15 0 49 15 18 12 4 63"); // returns 'Hello World!'
 _Node.JS Module_
 ```js
 {
-    encrypt_binary:encrypt_binary,
-    encrypt_hex:encrypt_hex,
-    encrypt_unread:encrypt_unread,
-    encrypt_bb3:encrypt_bb3,
-    encrypt:encrypt,
+    encrypt_binary: encrypt_binary,
+    encrypt_hex: encrypt_hex,
+    encrypt_unread: encrypt_unread,
+    encrypt_bb3: encrypt_bb3,
+    encrypt_abn: encrypt_abn,
+    encrypt: encrypt_polo,
+    encrypt: encrypt,
 
-    execute_binary:execute_binary,
-    execute_hex:execute_hex,
-    execute_unread:execute_unread,
-    execute_bb3:execute_bb3,
-    execute:execute,
-    
-    decrypt_binary:decrypt_binary,
-    decrypt_hex:decrypt_hex,
-    decrypt_unread:decrypt_unread,
-    decrypt_bb3:decrypt_bb3,
-    decrypt:decrypt,
+    atob: atob_,
+    btoa: btoa_,
 
-    types:{
-      decrypt:types_de,
-      execute:types_ex,
-      encrypt:types_en
+    current: current,
+
+    execute_binary: execute_binary,
+    execute_hex: execute_hex,
+    execute_unread: execute_unread,
+    execute_bb3: execute_bb3,
+    execute_abn: execute_abn,
+    execute_polo: execute_polo,
+    execute: execute,
+
+    decrypt_binary: decrypt_binary,
+    decrypt_hex: decrypt_hex,
+    decrypt_abn: decrypt_abn,
+    decrypt_unread: decrypt_unread,
+    decrypt_bb3: decrypt_bb3,
+    decrypt_polo: decrypt_polo,
+    decrypt: decrypt,
+
+    gen: {
+      generate_polo: generate
     },
-    mylib:mylib
+    letters: {
+      default: Letters,
+      array: LetterArrays,
+    },
+    types: {
+      decrypt: types_de,
+      execute: types_ex,
+      encrypt: types_en,
+    },
+    mylib: mylib,
 }
 ```
