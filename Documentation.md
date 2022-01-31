@@ -27,6 +27,21 @@ _Exactly the same as mylib.convertToHex but the name has been simplified._
 ```js
 encrypt_hex('Hello World!'); // returns '48656c6c6f20576f726c6421'
 ```
+# encrpt_polo _Function_
+_Encrypt messages/code in Polo_
+```js
+encrypt_polo('Hello world!'); // returns '30796196496725336725336759738430630053016759738473970925336777628981673'
+```
+# decrypt_polo _Function_
+_Decrypt Polo messages_
+```js
+decrypt_polo('30796196496725336725336759738430630053016759738473970925336777628981673'); // returns 'Hello world!'
+```
+# execute_polo
+_Execute Polo code_
+```js
+execute_polo(''19030659738414363884621559738425336796496798649525336759738444877394035889050830796196496725336725336759738430630053016759738473970925336777628981673890508568347'); // prints 'Hello world!'
+```
 # encrypt_binary _Function_
 _Exactly the same as mylib.convertToBinary but the name has been simplified._
 ```js
