@@ -1,4 +1,4 @@
-## https://yncode.glitch.me/encrypt?type=[type]&message=[message]
+## encrypt?type&message
 **Encrypt Messages**
 ```
 fetch('https://yncode.glitch.me/encrypt?type=binary&message=hi').then((json)=>{
